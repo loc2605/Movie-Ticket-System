@@ -178,17 +178,5 @@ export const mockMovies = [
     posterUrl: "https://images.unsplash.com/photo-1555529902-5261145633bf?auto=format&fit=crop&q=80&w=800",
     ageLimit: "C13",
     releaseDate: "2024-08-02"
-  },
-  {
-    id: "m16",
-    title: "Thanh Gươm Diệt Quỷ: Chuyến Tàu Vô Tận",
-    description: "Tanjiro và những người bạn cùng Viêm Trụ Rengoku thực hiện nhiệm vụ tiêu diệt ác quỷ trên Chuyến tàu vô tận.",
-    genre: "Hoạt hình, Hành động",
-    duration: 117,
-    price: 120000,
-    rating: 9.2,
-    posterUrl: "https://images.unsplash.com/photo-1580459314488-82084df9a7fa?auto=format&fit=crop&q=80&w=800",
-    ageLimit: "C13",
-    releaseDate: "2020-12-11"
   }
 ];
