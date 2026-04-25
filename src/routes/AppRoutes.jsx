@@ -16,7 +16,7 @@ import NotFoundPage from '../pages/NotFoundPage';
 // Protected Route Component
 const ProtectedRoute = ({ children, requireAdmin = false }) => {
   const user = authService.getCurrentUser();
-  
+
   if (!user) {
     return <Navigate to="/login" replace />;
   }
@@ -36,41 +36,41 @@ export const AppRoutes = () => {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/movies" element={<MovieListPage />} />
       <Route path="/movies/:id" element={<MovieDetailPage />} />
-      
-      <Route 
-        path="/booking/:movieId" 
+
+      <Route
+        path="/booking/:movieId"
         element={
           <ProtectedRoute>
             <BookingPage />
           </ProtectedRoute>
-        } 
+        }
       />
-      <Route 
-        path="/booking-result/:bookingId" 
+      <Route
+        path="/booking-result/:bookingId"
         element={
           <ProtectedRoute>
             <BookingResultPage />
           </ProtectedRoute>
-        } 
+        }
       />
-      <Route 
-        path="/my-bookings" 
+      <Route
+        path="/my-bookings"
         element={
           <ProtectedRoute>
             <MyBookingsPage />
           </ProtectedRoute>
-        } 
+        }
       />
-      
-      <Route 
-        path="/admin/movies" 
+
+      <Route
+        path="/admin/movies"
         element={
           <ProtectedRoute requireAdmin={true}>
             <AdminMoviePage />
           </ProtectedRoute>
-        } 
+        }
       />
-      
+
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

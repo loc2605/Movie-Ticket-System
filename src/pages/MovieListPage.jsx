@@ -5,12 +5,14 @@ import { Button } from '../components/common/Button';
 import { Input } from '../components/common/Input';
 import { Loading } from '../components/common/Loading';
 import { EmptyState } from '../components/common/EmptyState';
+import { Pagination } from '../components/common/Pagination';
 import { movieService } from '../services/movieService';
 import { formatCurrency } from '../utils/formatCurrency';
 import { Search, Filter, Clock } from 'lucide-react';
 import { authService } from '../services/authService';
 
-const GENRES = ['Tất cả', 'Hành động', 'Viễn tưởng', 'Phiêu lưu', 'Tội phạm', 'Hồi hộp', 'Kịch tính'];
+const GENRES = ['Tất cả', 'Hành động', 'Viễn tưởng', 'Phiêu lưu', 'Tội phạm', 'Hồi hộp', 'Kịch tính', 'Tâm lý', 'Tình cảm', 'Gia đình', 'Chiến tranh', 'Lịch sử', 'Hài', 'Hoạt hình', 'Trinh thám'];
+const ITEMS_PER_PAGE = 8;
 
 const MovieListPage = () => {
   const [movies, setMovies] = useState([]);
@@ -18,6 +20,7 @@ const MovieListPage = () => {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('Tất cả');
+  const [currentPage, setCurrentPage] = useState(1);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -47,6 +50,7 @@ const MovieListPage = () => {
     }
 
     setFilteredMovies(result);
+    setCurrentPage(1); // Reset to first page when filters change
   }, [searchTerm, selectedGenre, movies]);
 
   const handleBookTicket = (movieId) => {
@@ -57,6 +61,12 @@ const MovieListPage = () => {
       navigate('/login');
     }
   };
+
+  // Pagination calculations
+  const totalPages = Math.ceil(filteredMovies.length / ITEMS_PER_PAGE);
+  const indexOfLastItem = currentPage * ITEMS_PER_PAGE;
+  const indexOfFirstItem = indexOfLastItem - ITEMS_PER_PAGE;
+  const currentMovies = filteredMovies.slice(indexOfFirstItem, indexOfLastItem);
 
   return (
     <PageContainer>
@@ -96,46 +106,54 @@ const MovieListPage = () => {
           description="Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc thể loại khác."
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredMovies.map(movie => (
-            <div key={movie.id} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
-              <div className="aspect-[2/3] relative">
-                <img 
-                  src={movie.posterUrl} 
-                  alt={movie.title} 
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute top-2 right-2 bg-slate-900/80 backdrop-blur text-white text-xs font-bold px-2 py-1 rounded">
-                  {movie.ageLimit}
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {currentMovies.map(movie => (
+              <div key={movie.id} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                <div className="aspect-[2/3] relative">
+                  <img 
+                    src={movie.posterUrl} 
+                    alt={movie.title} 
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-2 right-2 bg-slate-900/80 backdrop-blur text-white text-xs font-bold px-2 py-1 rounded">
+                    {movie.ageLimit}
+                  </div>
+                </div>
+                <div className="p-4 flex flex-col flex-1">
+                  <div className="flex justify-between items-start mb-1">
+                    <h3 className="font-bold text-lg leading-tight truncate mr-2" title={movie.title}>{movie.title}</h3>
+                    <span className="text-secondary font-bold whitespace-nowrap text-sm mt-1">★ {movie.rating}</span>
+                  </div>
+                  <p className="text-xs text-slate-500 mb-2 truncate">{movie.genre}</p>
+                  <div className="flex items-center text-xs text-slate-500 mb-4">
+                    <Clock className="w-3 h-3 mr-1" />
+                    <span>{movie.duration} phút</span>
+                  </div>
+                  
+                  <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span className="font-bold text-primary">{formatCurrency(movie.price)}</span>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-2 mt-4">
+                    <Button variant="outline" size="sm" onClick={() => navigate(`/movies/${movie.id}`)}>
+                      Chi tiết
+                    </Button>
+                    <Button variant="primary" size="sm" onClick={() => handleBookTicket(movie.id)}>
+                      Đặt vé
+                    </Button>
+                  </div>
                 </div>
               </div>
-              <div className="p-4 flex flex-col flex-1">
-                <div className="flex justify-between items-start mb-1">
-                  <h3 className="font-bold text-lg leading-tight truncate mr-2" title={movie.title}>{movie.title}</h3>
-                  <span className="text-secondary font-bold whitespace-nowrap text-sm mt-1">★ {movie.rating}</span>
-                </div>
-                <p className="text-xs text-slate-500 mb-2 truncate">{movie.genre}</p>
-                <div className="flex items-center text-xs text-slate-500 mb-4">
-                  <Clock className="w-3 h-3 mr-1" />
-                  <span>{movie.duration} phút</span>
-                </div>
-                
-                <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="font-bold text-primary">{formatCurrency(movie.price)}</span>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-2 mt-4">
-                  <Button variant="outline" size="sm" onClick={() => navigate(`/movies/${movie.id}`)}>
-                    Chi tiết
-                  </Button>
-                  <Button variant="primary" size="sm" onClick={() => handleBookTicket(movie.id)}>
-                    Đặt vé
-                  </Button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+          
+          <Pagination 
+            currentPage={currentPage} 
+            totalPages={totalPages} 
+            onPageChange={setCurrentPage} 
+          />
+        </>
       )}
     </PageContainer>
   );

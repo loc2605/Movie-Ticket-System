@@ -5,9 +5,17 @@ import { storage } from '../utils/storage';
 
 const delay = (ms = 500) => new Promise(resolve => setTimeout(resolve, ms));
 
-// Initialize mock movies if not present
-if (!storage.get('movies')) {
+// Initialize or update mock movies
+let storedMovies = storage.get('movies');
+if (!storedMovies) {
   storage.set('movies', mockMovies);
+} else {
+  // Add any new movies from mockMovies that aren't in storedMovies
+  const newMovies = mockMovies.filter(m => !storedMovies.find(sm => sm.id === m.id));
+  if (newMovies.length > 0) {
+    storedMovies = [...storedMovies, ...newMovies];
+    storage.set('movies', storedMovies);
+  }
 }
 
 // Initialize mock users if not present

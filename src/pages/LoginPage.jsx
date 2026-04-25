@@ -63,9 +63,9 @@ const LoginPage = () => {
             placeholder="Nhập mật khẩu"
             required
           />
-          <Button 
-            type="submit" 
-            className="w-full mt-2" 
+          <Button
+            type="submit"
+            className="w-full mt-2"
             isLoading={loading}
           >
             Đăng nhập

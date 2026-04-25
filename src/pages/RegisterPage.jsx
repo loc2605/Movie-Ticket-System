@@ -43,7 +43,7 @@ const RegisterPage = () => {
         email: formData.email,
         password: formData.password
       });
-      
+
       setSuccess('Đăng ký thành công! Đang chuyển hướng...');
       setTimeout(() => {
         navigate('/login');
@@ -68,7 +68,7 @@ const RegisterPage = () => {
             {error}
           </div>
         )}
-        
+
         {success && (
           <div className="mb-6 p-3 bg-success/10 border border-success/20 text-success rounded-md text-sm text-center">
             {success}
@@ -111,9 +111,9 @@ const RegisterPage = () => {
             placeholder="Nhập lại mật khẩu"
             required
           />
-          <Button 
-            type="submit" 
-            className="w-full mt-4" 
+          <Button
+            type="submit"
+            className="w-full mt-4"
             isLoading={loading}
           >
             Đăng ký

@@ -94,5 +94,101 @@ export const mockMovies = [
     posterUrl: "https://images.unsplash.com/photo-1585647347384-2593bc35786b?auto=format&fit=crop&q=80&w=800",
     ageLimit: "C18",
     releaseDate: "2019-05-30"
+  },
+  {
+    id: "m9",
+    title: "Mai",
+    description: "Câu chuyện về cuộc đời thăng trầm của Mai, một phụ nữ có số phận trớ trêu nhưng luôn khao khát tình yêu và hạnh phúc.",
+    genre: "Tâm lý, Tình cảm",
+    duration: 131,
+    price: 120000,
+    rating: 8.2,
+    posterUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800",
+    ageLimit: "C18",
+    releaseDate: "2024-02-10"
+  },
+  {
+    id: "m10",
+    title: "Lật Mặt 7: Một Điều Ước",
+    description: "Câu chuyện cảm động về tình mẫu tử, gia đình và những hy sinh thầm lặng của người mẹ dành cho các con.",
+    genre: "Gia đình, Tâm lý",
+    duration: 138,
+    price: 110000,
+    rating: 8.5,
+    posterUrl: "https://images.unsplash.com/photo-1581575004126-258661605342?auto=format&fit=crop&q=80&w=800",
+    ageLimit: "K",
+    releaseDate: "2024-04-26"
+  },
+  {
+    id: "m11",
+    title: "Đào, Phở và Piano",
+    description: "Khắc họa cuộc chiến đấu kiên cường 60 ngày đêm của quân dân Hà Nội vào cuối năm 1946, đầu năm 1947.",
+    genre: "Chiến tranh, Lịch sử",
+    duration: 100,
+    price: 90000,
+    rating: 8.0,
+    posterUrl: "https://images.unsplash.com/photo-1520188740392-67aca6318c4e?auto=format&fit=crop&q=80&w=800",
+    ageLimit: "C13",
+    releaseDate: "2024-02-10"
+  },
+  {
+    id: "m12",
+    title: "Nhà Bà Nữ",
+    description: "Những xung đột thế hệ và mâu thuẫn gia đình xoay quanh quán bánh canh cua của bà Nữ.",
+    genre: "Hài, Gia đình",
+    duration: 110,
+    price: 120000,
+    rating: 7.8,
+    posterUrl: "https://images.unsplash.com/photo-1582878826629-29b7ad1cb438?auto=format&fit=crop&q=80&w=800",
+    ageLimit: "C16",
+    releaseDate: "2023-01-22"
+  },
+  {
+    id: "m13",
+    title: "Bố Già",
+    description: "Câu chuyện dung dị, hài hước mà sâu sắc về tình cha con trong xóm lao động nghèo ở Sài Gòn.",
+    genre: "Hài, Gia đình",
+    duration: 128,
+    price: 110000,
+    rating: 8.1,
+    posterUrl: "https://images.unsplash.com/photo-1505374465431-7b7941fb5d2b?auto=format&fit=crop&q=80&w=800",
+    ageLimit: "C13",
+    releaseDate: "2021-03-05"
+  },
+  {
+    id: "m14",
+    title: "Doraemon: Nobita và Bản giao hưởng Địa Cầu",
+    description: "Nobita và những người bạn phiêu lưu vào không gian để cứu lấy âm nhạc của Trái Đất khỏi một thế lực tà ác.",
+    genre: "Hoạt hình, Phiêu lưu",
+    duration: 115,
+    price: 100000,
+    rating: 8.5,
+    posterUrl: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&q=80&w=800",
+    ageLimit: "P",
+    releaseDate: "2024-05-24"
+  },
+  {
+    id: "m15",
+    title: "Thám tử lừng danh Conan: Ngôi sao 5 cánh",
+    description: "Một vụ án mạng kỳ bí liên quan đến thanh kiếm Nhật cổ và bí mật của Kaitou Kid đang chờ Conan giải đáp.",
+    genre: "Hoạt hình, Trinh thám",
+    duration: 110,
+    price: 110000,
+    rating: 8.7,
+    posterUrl: "https://images.unsplash.com/photo-1555529902-5261145633bf?auto=format&fit=crop&q=80&w=800",
+    ageLimit: "C13",
+    releaseDate: "2024-08-02"
+  },
+  {
+    id: "m16",
+    title: "Thanh Gươm Diệt Quỷ: Chuyến Tàu Vô Tận",
+    description: "Tanjiro và những người bạn cùng Viêm Trụ Rengoku thực hiện nhiệm vụ tiêu diệt ác quỷ trên Chuyến tàu vô tận.",
+    genre: "Hoạt hình, Hành động",
+    duration: 117,
+    price: 120000,
+    rating: 9.2,
+    posterUrl: "https://images.unsplash.com/photo-1580459314488-82084df9a7fa?auto=format&fit=crop&q=80&w=800",
+    ageLimit: "C13",
+    releaseDate: "2020-12-11"
   }
 ];
